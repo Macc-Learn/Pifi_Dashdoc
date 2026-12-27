@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Quick Invoice</title>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="sheet.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="pifi.css">
+    <!-- A classic script, not type=module: inside PiFi's sandbox this page has an opaque origin. -->
+    <script src="invoices.js" defer></script>
+</head>
+<body>
+    <div id="progress" class="waiting" role="progressbar" aria-label="Talking to your Pi" hidden><i></i></div>
+
+    <div id="chrome">
+        <header class="topbar"><a class="brand-name" href="/invoices">Quick Invoice</a></header>
+        <div class="shell">
+            <aside class="side" id="side"><nav aria-label="Main">
+                <a href="/invoices" data-view="invoices">Invoices</a>
+                <a href="/company" data-view="company">Set Company</a>
+                <a href="/items" data-view="items">Items</a>
+            </nav></aside>
+            <main id="main"></main>
+        </div>
+    </div>
+    <div id="full"><div class="page-message"><p>Connecting to your Pi...</p></div></div>
+    <div id="toast" role="status"></div>
+
+    <template id="view-invoices">
+    <div class="list-page">
+        <div class="list-head">
+            <h1>Invoices</h1>
+            <span class="summary" id="summary"></span>
+            <span class="spacer"></span>
+            <a class="btn primary" href="/invoices/new">+ New</a>
+        </div>
+
+        <section class="drafts" id="drafts" hidden>
+            <h2>Drafts <span class="count" id="draftCount"></span></h2>
+            <div class="table-wrap">
+                <table class="inv-table">
+                    <thead>
+                        <tr><th>Number</th><th>Client</th><th>Last edited</th><th class="r">Total</th><th class="r">Actions</th></tr>
+                    </thead>
+                    <tbody id="draftRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="filters" role="group" aria-label="Show">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="unpaid" aria-pressed="false">Unpaid</button>
+            <button type="button" data-filter="paid" aria-pressed="false">Paid</button>
+        </div>
+
+        <div class="table-wrap" id="tableWrap" hidden>
+            <table class="inv-table">
+                <thead>
+                    <tr><th>Number</th><th>Client</th><th>Date</th><th class="r">Total</th><th>Status</th><th class="r">Actions</th></tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+
+        <p class="loading" id="loading">Loading your invoices...</p>
+        <div class="empty" id="empty" hidden></div>
+    
+    </div>
+    </template>
+
+    <template id="view-company">
+        <div class="list-page org-page">
+            <p class="return" id="returnTo" hidden><a class="btn" href="">Back to your invoice</a></p>
+            <div class="list-head">
+                <h1>Set Company</h1>
+                <span class="summary">The details printed at the top of every new invoice.</span>
+            </div>
+
+            <div class="note" role="note">
+                This app stores one company. Changing it only affects new invoices and drafts: completed invoices keep the details they were made with.
+            </div>
+
+            <form class="org-form" id="companyForm" novalidate>
+                <p class="lead" id="formLead"></p>
+
+                <div class="imgf">
+                    <div class="imgf-thumb" id="logoThumb" data-act="pick" title="Choose a logo"></div>
+                    <div class="imgf-btns">
+                        <button type="button" class="btn small" data-act="pick">Choose logo</button>
+                        <button type="button" class="btn small" data-act="clear">Remove</button>
+                    </div>
+                </div>
+
+                <label class="f"><span>Company name</span><input type="text" id="name" autocomplete="organization" required></label>
+                <label class="f"><span>Second line (optional)</span><input type="text" id="tagline"></label>
+                <p class="hint">The company name and second line print next to the logo on every invoice.</p>
+                <label class="f"><span>Address</span><textarea id="address" rows="3" autocomplete="street-address" required></textarea></label>
+                <div class="frow">
+                    <label class="f"><span>Phone number</span><input type="tel" id="phone" autocomplete="tel" required></label>
+                    <label class="f"><span>Email (optional)</span><input type="email" id="email" autocomplete="email"></label>
+                </div>
+                <label class="f"><span>Manager name (optional)</span><input type="text" id="manager"></label>
+                <p class="hint">If you enter a manager, "Manager: name" prints under the contact details.</p>
+
+                <p class="form-error" id="formError" role="alert"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary" id="btnSave">Save company</button>
+                </div>
+            </form>
+        
+            <input type="file" id="logoPicker" accept="image/*" hidden>
+        </div>
+    </template>
+
+    <template id="view-items">
+        <div class="list-page org-page">
+            <p class="return" id="returnTo" hidden><a class="btn" href="">Back to your invoice</a></p>
+            <div class="list-head">
+                <h1>Items</h1>
+                <span class="summary" id="summary"></span>
+                <span class="spacer"></span>
+                <button type="button" class="btn primary" id="btnAdd">New item</button>
+            </div>
+
+            <div class="note" role="note">
+                These saved items are helpers for new invoices. Adding one to an invoice copies it, so changing or deleting an item here never changes an invoice you already made.
+            </div>
+
+            <form class="org-form" id="itemForm" novalidate hidden>
+                <h2 id="formTitle">New item</h2>
+                <label class="f"><span>Item</span><input type="text" id="title" required></label>
+                <label class="f"><span>Extra detail lines (optional)</span><textarea id="details" rows="3"></textarea></label>
+                <label class="f"><span>Amount</span><input type="number" id="amount" min="0" step="0.01" placeholder="0.00"></label>
+                <p class="form-error" id="formError" role="alert"></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary" id="btnSave">Save item</button>
+                    <button type="button" class="btn" id="btnCancel">Cancel</button>
+                </div>
+            </form>
+
+            <div class="table-wrap" id="tableWrap" hidden>
+                <table class="inv-table">
+                    <thead>
+                        <tr><th>Item</th><th class="r">Amount</th><th class="r">Actions</th></tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+
+            <p class="loading" id="loading">Loading your items...</p>
+            <div class="empty" id="empty" hidden>
+                <p>No saved items yet. Add the work you invoice most often, then add it to an invoice in one click.</p>
+            </div>
+        
+        </div>
+    </template>
+
+    <template id="view-editor">
+    <div class="app loading-doc" data-pane="form">
+        <aside class="panel">
+            <div class="panel-head">
+                <h1>Quick Invoice</h1>
+                <p>The preview is exactly what the PDF will be.</p>
+            </div>
+            <div id="form"></div>
+        </aside>
+
+        <main class="work">
+            <div class="toolbar">
+                <a class="btn back" href="/invoices">All invoices</a>
+                <div class="panes" role="group" aria-label="Show">
+                    <button type="button" class="btn" data-pane-to="form" aria-pressed="true">Form</button>
+                    <button type="button" class="btn" data-pane-to="preview" aria-pressed="false">Preview</button>
+                </div>
+                <button class="btn" id="btnZoom" aria-pressed="false">Zoom in</button>
+                <label class="tb-field" id="pageField">
+                    <span>Page</span>
+                    <select id="pageSize"></select>
+                </label>
+                <span id="status" class="status"></span>
+                <span class="tb-spacer"></span>
+                <button class="btn" id="btnReset" title="Start again from a blank invoice" hidden>Clear form</button>
+                <button class="btn" id="btnPdf">Download PDF</button>
+                <button class="btn" id="btnPayments" title="Record payments and see the balance due" hidden>Payments</button>
+                <button class="btn" id="btnEdit" hidden>Edit</button>
+                <button class="btn primary" id="btnComplete" title="Save this invoice to your list">Complete</button>
+            </div>
+            <p class="loading" id="loading">Opening the invoice...</p>
+            <div class="stage" id="stage">
+                <div class="scaler" id="scaler">
+                    <div class="sheet" id="sheet"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="exportStage" aria-hidden="true"></div>
+    <input type="file" id="imagePicker" accept="image/*" hidden>
+    </template>
+</body>
+</html>

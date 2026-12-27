@@ -1,0 +1,19 @@
+{
+  "name": "invoices",
+  "version": "1.0.0",
+  "displayName": "Quick Invoice",
+  "description": "Make invoices, record payments and download PDFs. Everything is stored on your Pi.",
+  "icon": "icon.svg",
+  "command": "node",
+  "args": [
+    "server/index.mjs"
+  ],
+  "memoryMB": 120,
+  "autostart": true,
+  "restart": {
+    "policy": "on-crash",
+    "maxRestarts": 3,
+    "windowSec": 60
+  },
+  "frontend": "https://macc-learn.github.io/PiFi_InvoiceApp/"
+}

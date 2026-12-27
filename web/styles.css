@@ -1,0 +1,71 @@
+/* Editor chrome: side panel, toolbar and the preview stage.
+   The document's own styles live in sheet.css. */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: 'Open Sans', 'Segoe UI', system-ui, sans-serif; font-size: 13px; color: #1d2330; background: #e4e7ec; }
+
+.app { display: grid; grid-template-columns: 350px minmax(0, 1fr); height: 100vh; }
+
+/* ---------- Side panel ---------- */
+.panel { display: flex; flex-direction: column; min-height: 0; background: #fff; border-right: 1px solid #d3d7de; }
+.panel-head { padding: 15px 18px 14px; background: #12224a; color: #fff; }
+.panel-head h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .3px; }
+.panel-head p { margin: 4px 0 0; font-size: 12px; line-height: 1.45; opacity: .78; }
+#form { flex: 1; overflow-y: auto; padding-bottom: 40px; }
+
+details.sec { border-bottom: 1px solid #e4e7ec; }
+details.sec > summary { padding: 11px 18px; cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #12224a; user-select: none; }
+details.sec > summary:hover { background: #f5f6f8; }
+.sec-body { padding: 2px 18px 16px; }
+
+.f { display: block; margin-bottom: 10px; }
+.f > span { display: block; margin-bottom: 4px; font-size: 11.5px; font-weight: 600; color: #4b5463; }
+.frow { display: flex; gap: 10px; }
+.frow .f { flex: 1; min-width: 0; }
+.hint { margin: -2px 0 10px; font-size: 11.5px; line-height: 1.45; color: #6b7482; }
+
+input[type="text"], input[type="number"], input[type="date"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%; padding: 7px 9px; border: 1px solid #c3c9d3; border-radius: 4px; background: #fff;
+    font: inherit; color: inherit;
+}
+textarea { resize: vertical; line-height: 1.45; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #4a78d0; outline-offset: -1px; border-color: #4a78d0; }
+
+.btn { padding: 7px 12px; border: 1px solid #c3c9d3; border-radius: 4px; background: #fff; font: inherit; font-weight: 600; color: #1d2330; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #f1f3f6; }
+.btn:focus-visible { outline: 2px solid #4a78d0; outline-offset: 1px; }
+.btn.primary { background: #12224a; border-color: #12224a; color: #fff; }
+.btn.primary:hover { background: #1c3166; }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.small { padding: 4px 8px; font-size: 12px; }
+.btn.wide { width: 100%; }
+
+/* image fields */
+.imgf { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.imgf-thumb { flex: none; width: 92px; height: 62px; border: 1px solid #d3d7de; border-radius: 4px; background: #f5f6f8 center / contain no-repeat; cursor: pointer; }
+.imgf-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* list editors */
+.li { margin-bottom: 8px; padding: 8px; border: 1px solid #dfe3e9; border-radius: 5px; background: #f8f9fb; }
+.li-top { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.li-n { flex: none; width: 20px; text-align: center; font-weight: 700; color: #6b7482; }
+.li-top .amt { flex: none; width: 96px; text-align: right; }
+.li-top select { flex: 1; }
+.li-act { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+
+/* ---------- Work area ---------- */
+.work { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 9px 16px; background: #fff; border-bottom: 1px solid #d3d7de; }
+.tb-field { display: flex; align-items: center; gap: 8px; }
+.tb-field span { font-size: 12px; font-weight: 600; color: #4b5463; }
+.tb-field select { width: auto; }
+.tb-spacer { flex: 1; }
+.status { font-size: 12px; color: #4b5463; }
+.status.warn { color: #a34a00; font-weight: 600; }
+
+.stage { flex: 1; overflow: auto; padding: 22px; }
+.scaler { margin: 0 auto; box-shadow: 0 2px 16px rgba(18, 34, 74, .18); background: #fff; }
+.scaler .sheet { transform-origin: 0 0; }
+
+#exportStage { position: fixed; left: -20000px; top: 0; width: 1536px; pointer-events: none; }

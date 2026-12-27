@@ -1,0 +1,43 @@
+// The icons a scope point can have.
+export const ICONS = {
+  "pump": {
+    "label": "Pump",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iMTYiIGhlaWdodD0iMjIiIHJ4PSIyIi8+PHBhdGggZD0iTTE5IDE0di00aDEwdjRNMjIgMTBWNmg0djRNMTkuNSAyMGg5TTE5LjUgMjVoOU0xOS41IDMwaDlNMzIgMjhoNnYtOU0xNiAzMGgtNXY2TTExIDM2aDI2djVIMTF6Ii8+PC9zdmc+"
+  },
+  "washer": {
+    "label": "Washer",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHJlY3QgeD0iOSIgeT0iNSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjM4IiByeD0iMyIvPjxwYXRoIGQ9Ik05IDE0aDMwTTI4IDkuNWg2Ii8+PGNpcmNsZSBjeD0iMTUiIGN5PSI5LjUiIHI9IjEuMSIgZmlsbD0iIzEyMjI0YSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iOS41IiByPSIxLjEiIGZpbGw9IiMxMjIyNGEiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI4IiByPSI5Ii8+PHBhdGggZD0iTTE3LjUgMjljMi4yLTIgNC4zLTIgNi41IDBzNC4zIDIgNi41IDAiLz48L3N2Zz4="
+  },
+  "layout": {
+    "label": "Floor plan",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjM0IiBoZWlnaHQ9IjM0Ii8+PHBhdGggZD0iTTcgMjBoMTRNMjEgN3Y4TTIxIDIwdjZNMjEgMzJ2OU0yNyAyNmgxNE0yNyAyNnY2Ii8+PC9zdmc+"
+  },
+  "wrench": {
+    "label": "Wrench",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTMxIDYuNmE5LjUgOS41IDAgMCAwLTExLjYgMTJMNyAzMWw1LjUgNS41IDEyLjQtMTIuNEE5LjUgOS41IDAgMCAwIDM2LjkgMTIuNWwtNS40IDUuNC00LjItMS4yLTEuMi00LjJ6Ii8+PC9zdmc+"
+  },
+  "bolt": {
+    "label": "Electrical",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTI3IDUgMTIgMjdoMTBsLTIgMTYgMTUtMjJIMjV6Ii8+PC9zdmc+"
+  },
+  "drop": {
+    "label": "Water",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTI0IDZjNiA4IDExIDE0IDExIDIwYTExIDExIDAgMCAxLTIyIDBjMC02IDUtMTIgMTEtMjB6Ii8+PC9zdmc+"
+  },
+  "roller": {
+    "label": "Paint",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHJlY3QgeD0iOCIgeT0iNyIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iMiIvPjxwYXRoIGQ9Ik0zNCAxMmg1djEwSDI0djYiLz48cmVjdCB4PSIyMSIgeT0iMjgiIHdpZHRoPSI2IiBoZWlnaHQ9IjE0IiByeD0iMS41Ii8+PC9zdmc+"
+  },
+  "tile": {
+    "label": "Tile",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjM0IiBoZWlnaHQ9IjM0Ii8+PHBhdGggZD0iTTcgMTguM2gzNE03IDI5LjdoMzRNMTguMyA3djM0TTI5LjcgN3YzNCIvPjwvc3ZnPg=="
+  },
+  "home": {
+    "label": "Home",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTYgMjMgMjQgN2wxOCAxNk0xMSAyMHYyMGgyNlYyME0yMCA0MFYyOGg4djEyIi8+PC9zdmc+"
+  },
+  "check": {
+    "label": "Check",
+    "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgNDggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMjI0YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMTciLz48cGF0aCBkPSJNMTYgMjQuNWw1LjUgNS41TDMzIDE4LjUiLz48L3N2Zz4="
+  }
+};

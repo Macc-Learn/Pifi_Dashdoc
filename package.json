@@ -1,0 +1,29 @@
+{
+  "name": "pifi-invoiceapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A PiFi app: invoices, payments and PDFs, stored on your Raspberry Pi",
+  "type": "commonjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "build:web": "node web/build.mjs dist",
+    "smoke:browser": "node test/browser-smoke.mjs"
+  },
+  "dependencies": {
+    "@pifi/sdk": "https://github.com/Macc-Learn/PiFi_Runtime/releases/download/libs-v0.3.0/pifi-sdk-0.3.0.tgz"
+  },
+  "devDependencies": {
+    "@pifi/client": "https://github.com/Macc-Learn/PiFi_Runtime/releases/download/libs-v0.3.0/pifi-client-0.3.0.tgz",
+    "vite": "8.3.8",
+    "ws": "8.23.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Macc-Learn/PiFi_InvoiceApp.git"
+  }
+}
