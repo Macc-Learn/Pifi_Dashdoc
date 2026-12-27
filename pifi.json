@@ -15,5 +15,5 @@
     "maxRestarts": 3,
     "windowSec": 60
   },
-  "frontend": "https://macc-learn.github.io/PiFi_InvoiceApp/"
+  "frontend": "https://macc-learn.github.io/Pifi_Dashdoc/"
 }

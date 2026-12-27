@@ -1,4 +1,4 @@
-# PiFi_InvoiceApp (Quick Invoice for PiFi)
+# Pifi_Dashdoc (Quick Invoice for PiFi)
 
 Make widescreen invoices, record payments and download PDFs from the
 [PiFi](https://github.com/Macc-Learn/PiFi_Runtime) Shell on your phone or computer.
@@ -16,7 +16,7 @@ mode, or `/var/lib/pifi`. Run these as the user that runs PiFi.
 
 ```bash
 cd "$PIFI_HOME/registered-apps"
-git clone https://github.com/Macc-Learn/PiFi_InvoiceApp invoices   # the folder MUST be named "invoices"
+git clone https://github.com/Macc-Learn/Pifi_Dashdoc invoices   # the folder MUST be named "invoices"
 cd invoices
 npm ci --omit=dev
 ```
@@ -77,7 +77,7 @@ PIFI_RUNTIME=../PiFi_Runtime npm run smoke:browser   # everything together in he
 
 `.github/workflows/pages.yml` tests, builds and publishes on every push to `main`. One-time:
 **Settings → Pages → Source: GitHub Actions**, *before* the first push if you can. The page is
-then at `https://macc-learn.github.io/PiFi_InvoiceApp/`, the `frontend` in `pifi.json`.
+then at `https://macc-learn.github.io/Pifi_Dashdoc/`, the `frontend` in `pifi.json`.
 
 The page holds no invoice data: that only travels between your Pi and your phone.
 
